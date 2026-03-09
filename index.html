@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Amna Anwar — AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root {
+  --bg:       #f5f3ef;
+  --bg2:      #eceae4;
+  --surface:  #ffffff;
+  --navy:     #0f1f3d;
+  --blue:     #1a56db;
+  --teal:     #0d9488;
+  --gold:     #b45309;
+  --text:     #1a1a2e;
+  --muted:    #6b7280;
+  --border:   #e2ddd6;
+  --shadow:   0 4px 32px rgba(15,31,61,0.08);
+  --shadow-lg:0 12px 60px rgba(15,31,61,0.12);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+#hero-canvas{position:absolute;top:0;right:0;width:55%;height:100%;z-index:1;pointer-events:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 60px;height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,243,239,0.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);box-shadow:0 1px 20px rgba(15,31,61,0.06)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.35rem;color:var(--navy);text-decoration:none}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:0.82rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--blue);transition:width .25s}
+.nav-links a:hover{color:var(--navy)}
+.nav-links a:hover::after{width:100%}
+.nav-hire{padding:9px 22px !important;background:var(--navy) !important;color:#fff !important;border-radius:6px;transition:background .2s,transform .2s !important}
+.nav-hire:hover{background:var(--blue) !important;transform:translateY(-1px)}
+.nav-hire::after{display:none !important}
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:100px 60px 80px;overflow:hidden;background:linear-gradient(135deg,#f5f3ef 0%,#eceae4 60%,#e8e4dc 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;opacity:.32}
+.blob-1{width:500px;height:500px;background:radial-gradient(circle,#bfdbfe,transparent);top:-100px;left:-100px}
+.blob-2{width:400px;height:400px;background:radial-gradient(circle,#d1fae5,transparent);bottom:-80px;left:200px}
+.hero-left{position:relative;z-index:10;max-width:580px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:28px;opacity:0;animation:fadeUp .7s .1s forwards}
+.hero-eyebrow::before{content:'';width:28px;height:1.5px;background:var(--blue)}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.2rem,6vw,5.6rem);font-weight:600;line-height:1.05;letter-spacing:-.02em;color:var(--navy);margin-bottom:8px;opacity:0;animation:fadeUp .7s .25s forwards}
+.h1-accent{font-style:italic;font-weight:400;color:var(--blue)}
+.hero-subtitle{font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,2.5vw,2rem);font-weight:400;color:var(--muted);font-style:italic;margin-bottom:32px;opacity:0;animation:fadeUp .7s .4s forwards}
+.hero-desc{font-size:1rem;color:#4b5563;max-width:480px;line-height:1.8;margin-bottom:48px;opacity:0;animation:fadeUp .7s .55s forwards}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:60px;opacity:0;animation:fadeUp .7s .7s forwards}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;padding:14px 30px;border-radius:7px;font-size:.88rem;font-weight:600;text-decoration:none;letter-spacing:.02em;transition:all .25s;box-shadow:0 4px 20px rgba(15,31,61,.2)}
+.btn-primary:hover{background:var(--blue);transform:translateY(-2px);box-shadow:0 8px 32px rgba(26,86,219,.28)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--navy);padding:14px 30px;border-radius:7px;font-size:.88rem;font-weight:500;text-decoration:none;border:1.5px solid var(--navy);transition:all .25s}
+.btn-outline:hover{background:var(--navy);color:#fff;transform:translateY(-2px)}
+.hero-stats{display:flex;gap:44px;padding-top:36px;border-top:1px solid var(--border);opacity:0;animation:fadeUp .7s .85s forwards;flex-wrap:wrap}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:700;color:var(--navy);line-height:1}
+.stat-val em{font-style:normal;color:var(--blue);font-size:1.8rem}
+.stat-lbl{font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:4px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.sw{max-width:1140px;margin:0 auto;padding:0 60px}
+.section-label{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.section-label::before{content:'';width:22px;height:1.5px;background:var(--blue)}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:600;line-height:1.1;letter-spacing:-.02em;color:var(--navy);margin-bottom:48px}
+/* ABOUT */
+#about{padding:120px 0;background:var(--surface)}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:center}
+.about-text p{font-size:.97rem;color:#4b5563;line-height:1.85;margin-bottom:18px}
+.about-text p strong{color:var(--navy);font-weight:600}
+.about-3d-wrap{position:relative;height:400px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#e8f0fe,#f0fdf4);box-shadow:var(--shadow-lg)}
+#about-canvas{width:100%;height:100%}
+.about-canvas-label{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);opacity:.7}
+.about-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{font-size:.78rem;font-weight:500;padding:6px 14px;border-radius:100px;background:var(--bg);color:var(--navy);border:1px solid var(--border)}
+/* SKILLS */
+#skills{padding:120px 0;background:var(--bg)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.skill-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px 26px;transition:all .3s;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.skill-card::after{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:linear-gradient(to bottom,var(--blue),var(--teal));transition:height .35s;border-radius:0 0 3px 0}
+.skill-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.skill-card:hover::after{height:100%}
+.sk-icon{font-size:1.7rem;margin-bottom:14px}
+.sk-title{font-weight:600;font-size:.95rem;color:var(--navy);margin-bottom:12px}
+.sk-tags{display:flex;flex-wrap:wrap;gap:7px}
+.sk-tag{font-size:.72rem;font-weight:500;padding:4px 10px;border-radius:5px;background:var(--bg);color:var(--muted);border:1px solid var(--border)}
+/* EXPERIENCE */
+#experience{padding:120px 0;background:var(--surface)}
+.timeline{position:relative}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1.5px;background:linear-gradient(to bottom,var(--blue),var(--teal),var(--border))}
+.tl-item{padding-left:44px;padding-bottom:52px;position:relative}
+.tl-dot{position:absolute;left:-6px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--blue);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--blue)}
+.tl-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px;flex-wrap:wrap;gap:8px}
+.tl-company{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:700;color:var(--navy)}
+.tl-pill{font-size:.7rem;font-weight:600;padding:3px 10px;border-radius:100px;background:#eff6ff;color:var(--blue);border:1px solid #bfdbfe;letter-spacing:.05em;text-transform:uppercase}
+.tl-date{font-size:.8rem;color:var(--muted)}
+.tl-role{font-size:.88rem;font-weight:500;color:var(--teal);margin-bottom:16px}
+.tl-bullets{list-style:none;display:flex;flex-direction:column;gap:10px}
+.tl-bullets li{font-size:.88rem;color:#4b5563;line-height:1.7;padding-left:20px;position:relative}
+.tl-bullets li::before{content:'→';position:absolute;left:0;color:var(--blue);font-size:.75rem;top:3px}
+.tl-bullets li strong{color:var(--navy);font-weight:600}
+/* PROJECTS */
+#projects{padding:120px 0;background:var(--bg)}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.project-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:36px;transition:all .3s;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.project-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#bfdbfe}
+.proj-num{position:absolute;top:20px;right:28px;font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:700;color:var(--bg);line-height:1;user-select:none}
+.proj-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--navy);margin-bottom:10px}
+.proj-desc{font-size:.86rem;color:var(--muted);line-height:1.75;margin-bottom:20px}
+.proj-badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;color:var(--teal);background:#f0fdfa;border:1px solid #99f6e4;padding:6px 12px;border-radius:6px}
+.proj-badge::before{content:'✦';font-size:.6rem}
+/* SCENE3D */
+#scene3d{padding:0;background:linear-gradient(135deg,var(--navy) 0%,#0f2d5c 100%);position:relative;overflow:hidden}
+#scene-canvas{width:100%;height:420px;display:block}
+.scene-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding:0 80px;pointer-events:none;z-index:10}
+.scene-text{max-width:420px}
+.scene-text .section-label{color:#93c5fd}
+.scene-text .section-label::before{background:#93c5fd}
+.scene-text .section-title{color:#fff;margin-bottom:16px;font-size:2.4rem}
+.scene-text p{color:#94a3b8;font-size:.93rem;line-height:1.8}
+/* RESEARCH */
+#research{padding:120px 0;background:var(--surface)}
+.research-list{display:flex;flex-direction:column;gap:14px}
+.research-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:20px 24px;display:flex;align-items:flex-start;gap:20px;transition:all .25s}
+.research-item:hover{border-color:#bfdbfe;transform:translateX(6px);box-shadow:var(--shadow)}
+.r-year{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--blue);min-width:60px;line-height:1;margin-top:2px}
+.r-title{font-size:.91rem;font-weight:500;color:var(--navy);line-height:1.5;margin-bottom:6px}
+.r-type{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);background:#f0fdfa;border:1px solid #99f6e4;padding:2px 8px;border-radius:4px;display:inline-block}
+/* EDUCATION */
+#education{padding:120px 0;background:var(--bg)}
+.edu-certs{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.edu-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:18px;box-shadow:var(--shadow);border-left:3px solid var(--blue);transition:all .25s}
+.edu-card:hover{transform:translateX(5px);box-shadow:var(--shadow-lg)}
+.edu-deg{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.edu-school{font-size:.84rem;color:var(--blue);margin-bottom:6px;font-weight:500}
+.edu-meta{font-size:.8rem;color:var(--muted)}
+.award-badge{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:.74rem;font-weight:600;color:var(--gold);background:#fffbeb;border:1px solid #fde68a;padding:3px 10px;border-radius:100px}
+.cert-grid{display:flex;flex-direction:column;gap:12px}
+.cert-row{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow);transition:all .2s}
+.cert-row:hover{border-color:#bfdbfe;transform:translateX(4px)}
+.cert-org-tag{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#fff;background:var(--navy);padding:3px 8px;border-radius:4px;min-width:68px;text-align:center}
+.cert-name{font-size:.82rem;color:var(--muted);line-height:1.45}
+/* CONTACT */
+#contact{padding:120px 0;background:linear-gradient(135deg,var(--navy) 0%,#0f2d5c 100%);position:relative;overflow:hidden}
+#contact-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.35}
+.contact-inner{position:relative;z-index:10;max-width:680px;margin:0 auto;text-align:center;padding:0 60px}
+.contact-inner .section-label{color:#93c5fd;justify-content:center}
+.contact-inner .section-label::before{background:#93c5fd}
+.contact-inner .section-title{color:#fff;margin-bottom:16px}
+.contact-sub{color:#94a3b8;font-size:.97rem;line-height:1.8;margin-bottom:48px}
+.contact-cards{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.contact-card{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px 28px;text-decoration:none;color:#fff;font-size:.88rem;font-weight:500;backdrop-filter:blur(8px);transition:all .25s;min-width:220px;justify-content:center}
+.contact-card:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.contact-card .c-icon{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);border-radius:8px;font-size:1.1rem;flex-shrink:0}
+footer{background:#080e1d;color:#4b5563;text-align:center;padding:28px;font-size:.8rem}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.tl-item{opacity:0;transform:translateX(-16px);transition:opacity .6s ease,transform .6s ease}
+.tl-item.visible{opacity:1;transform:translateX(0)}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+@media(max-width:900px){
+  nav{padding:0 24px}
+  .nav-links{display:none}
+  #hero,.sw,.contact-inner{padding-left:24px;padding-right:24px}
+  #hero-canvas{display:none}
+  .about-grid,.edu-certs{grid-template-columns:1fr;gap:40px}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .scene-overlay{padding:0 30px}
+  .scene-text .section-title{font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">Amna<span>.</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#research">Research</a>
+    <a href="#contact" class="nav-hire">Hire Me</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-left">
+    <div class="hero-eyebrow">AI Engineer · Lahore, Pakistan</div>
+    <h1>Building<br><span class="h1-accent">Intelligent</span><br>Systems</h1>
+    <p class="hero-subtitle">Generative AI · NLP · Machine Learning</p>
+    <p class="hero-desc">I design and build production-grade AI systems — from RAG pipelines and multi-agent workflows to deep learning models that solve real business problems.</p>
+    <div class="hero-ctas">
+      <a href="#experience" class="btn-primary">View My Work →</a>
+      <a href="https://www.linkedin.com/in/amna-anwar26/" target="_blank" class="btn-outline">LinkedIn Profile</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-val">3<em> yrs</em></div><div class="stat-lbl">Experience</div></div>
+      <div><div class="stat-val">10<em>+</em></div><div class="stat-lbl">Projects</div></div>
+      <div><div class="stat-val">5<em>+</em></div><div class="stat-lbl">Publications</div></div>
+      <div><div class="stat-val">3<em>×</em></div><div class="stat-lbl">Dean's Award</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sw">
+    <div class="about-grid reveal">
+      <div>
+        <p class="section-label">About Me</p>
+        <h2 class="section-title">AI Engineer passionate about responsible, scalable AI</h2>
+        <div class="about-text">
+          <p>I'm an <strong>AI Engineer based in Lahore, Pakistan</strong> with 3 years of hands-on experience building production ML systems and Generative AI solutions across startups and enterprise environments.</p>
+          <p>My work spans the full AI stack — from classical ML pipelines and deep learning to cutting-edge <strong>RAG architectures, LangGraph multi-agent systems, and MCP server implementations</strong> from scratch.</p>
+          <p>I hold an <strong>MS in Artificial Intelligence</strong> from UMT (Dean's Merit Award) and have delivered solutions for clients in MEA, including AI presales on Azure for HR and Banking sectors at Systems Limited.</p>
+        </div>
+        <div class="about-chips">
+          <span class="chip">🤖 Generative AI</span><span class="chip">🔗 RAG Pipelines</span>
+          <span class="chip">🕸 Agentic AI</span><span class="chip">🧠 Deep Learning</span>
+          <span class="chip">☁️ Azure &amp; GCP</span><span class="chip">🐳 Docker</span>
+          <span class="chip">💬 LLMs</span><span class="chip">📊 NLP</span>
+        </div>
+      </div>
+      <div>
+        <div class="about-3d-wrap">
+          <canvas id="about-canvas"></canvas>
+          <div class="about-canvas-label">Neural Architecture Visualization</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sw">
+    <div class="reveal"><p class="section-label">Technical Skills</p><h2 class="section-title">Technologies &amp; Frameworks</h2></div>
+    <div class="skills-grid reveal">
+      <div class="skill-card"><div class="sk-icon">⚡</div><div class="sk-title">Languages &amp; Data Science</div><div class="sk-tags"><span class="sk-tag">Python</span><span class="sk-tag">C++</span><span class="sk-tag">NumPy</span><span class="sk-tag">Pandas</span><span class="sk-tag">Scikit-learn</span><span class="sk-tag">Matplotlib</span></div></div>
+      <div class="skill-card"><div class="sk-icon">🧬</div><div class="sk-title">Machine Learning</div><div class="sk-tags"><span class="sk-tag">Supervised Learning</span><span class="sk-tag">XGBoost</span><span class="sk-tag">Ensemble Methods</span><span class="sk-tag">Bayesian Opt</span><span class="sk-tag">Feature Engineering</span></div></div>
+      <div class="skill-card"><div class="sk-icon">🔬</div><div class="sk-title">Deep Learning</div><div class="sk-tags"><span class="sk-tag">CNN</span><span class="sk-tag">LSTM</span><span class="sk-tag">Transformers</span><span class="sk-tag">YOLO</span><span class="sk-tag">ResNet</span><span class="sk-tag">TensorFlow</span></div></div>
+      <div class="skill-card"><div class="sk-icon">💬</div><div class="sk-title">LLM Platforms</div><div class="sk-tags"><span class="sk-tag">GPT-4</span><span class="sk-tag">Claude</span><span class="sk-tag">Gemini</span><span class="sk-tag">Llama 3</span><span class="sk-tag">Azure OpenAI</span></div></div>
+      <div class="skill-card"><div class="sk-icon">🗂️</div><div class="sk-title">GenAI &amp; RAG</div><div class="sk-tags"><span class="sk-tag">LangChain</span><span class="sk-tag">LlamaIndex</span><span class="sk-tag">FAISS</span><span class="sk-tag">Pinecone</span><span class="sk-tag">Embeddings</span><span class="sk-tag">Vector DBs</span></div></div>
+      <div class="skill-card"><div class="sk-icon">🕹️</div><div class="sk-title">Agentic AI</div><div class="sk-tags"><span class="sk-tag">LangGraph</span><span class="sk-tag">CrewAI</span><span class="sk-tag">AutoGen</span><span class="sk-tag">MCP Servers</span><span class="sk-tag">Multi-Agent</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="sw">
+    <div class="reveal"><p class="section-label">Experience</p><h2 class="section-title">Where I've worked</h2></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-header"><div><div class="tl-company">Techprysm <span class="tl-pill">Current</span></div><div class="tl-role">AI Engineer</div></div><div class="tl-date">Dec 2025 – Present</div></div>
+        <ul class="tl-bullets">
+          <li>Built end-to-end <strong>RAG pipelines</strong> for multi-PDF processing using LangChain, semantic chunking, and FAISS/Pinecone vector stores — optimizing retrieval precision across large document corpora.</li>
+          <li>Developed <strong>stateful LangGraph agents</strong> with conditional branching, parallel execution, and human-in-the-loop approval, integrating LLM reasoning with auditability via checkpointing.</li>
+          <li>Pioneered <strong>MCP server implementation from scratch</strong> (Math, Weather tools) using fast-mcp; integrated multi-server architecture with LangGraph's ReAct agent for dynamic tool selection.</li>
+          <li>Applied advanced prompt engineering to reduce hallucinations; conducted AI/ML technical interviews and delivered client-facing architecture presentations.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-header"><div><div class="tl-company">Turing <span class="tl-pill">Contract</span></div><div class="tl-role">AI Engineer — Remote</div></div><div class="tl-date">Oct 2025 – Dec 2025</div></div>
+        <ul class="tl-bullets">
+          <li>Refactored core <strong>prompt engineering modules</strong> to improve instruction adherence, response consistency, and hallucination mitigation for a client-facing chatbot.</li>
+          <li>Executed debugging and validation cycles resolving edge cases, delivering production-grade stability within tight contractual timelines.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-header"><div><div class="tl-company">Systems Limited <span class="tl-pill">Intern</span></div><div class="tl-role">Data Science Intern</div></div><div class="tl-date">Jun 2025 – Sep 2025</div></div>
+        <ul class="tl-bullets">
+          <li>Supported <strong>AI presales for MEA region</strong> clients in HR and Banking — preparing Azure AI solution proposals, use case decks, and cost estimations.</li>
+          <li>Designed <strong>Talent Match Maker</strong>, an end-to-end recruitment automation tool; produced an Agentic AI industry deck covering multi-agent architectures for banking and healthcare.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-header"><div><div class="tl-company">Contegris Pvt Ltd</div><div class="tl-role">AI Engineer</div></div><div class="tl-date">Nov 2022 – Jan 2025</div></div>
+        <ul class="tl-bullets">
+          <li>Built and deployed <strong>end-to-end ML pipelines</strong> using ensemble algorithms and neural networks (TensorFlow/Keras), with Docker containerization and REST API inference endpoints.</li>
+          <li>Designed <strong>NLP pipelines</strong> for intent classification and embedding generation; built a RAG-based knowledge retrieval system for IntelliDesk Help Desk enabling automated ticket resolution.</li>
+          <li>Partnered with <strong>B2B stakeholders</strong> to scope enterprise AI initiatives, prepare cost estimations, and deliver feasibility analyses supporting ROI justification for client proposals.</li>
+          <li>Mentored junior engineers, authored technical documentation, and delivered interactive AI/ML demos for enterprise clients.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sw">
+    <div class="reveal"><p class="section-label">Projects</p><h2 class="section-title">Selected work</h2></div>
+    <div class="projects-grid reveal">
+      <div class="project-card"><div class="proj-num">01</div><div class="proj-title">Multi-Document RAG Chatbot</div><p class="proj-desc">RAG chatbot using LangChain, FAISS, and Azure OpenAI for semantic search across 500+ technical PDFs with hybrid retrieval and semantic chunking strategies.</p><div class="proj-badge">↓ 70% search time · ↑ 35% answer relevance</div></div>
+      <div class="project-card"><div class="proj-num">02</div><div class="proj-title">Tool-Augmented AI with MCP</div><p class="proj-desc">Conversational agent integrating custom MCP servers for weather queries and math computations, with dynamic LLM-driven tool selection via LangGraph ReAct architecture.</p><div class="proj-badge">92% intent accuracy · ↓ 60% manual intervention</div></div>
+      <div class="project-card"><div class="proj-num">03</div><div class="proj-title">Telecom Churn Analytics</div><p class="proj-desc">XGBoost/KNN classification for customer segmentation and CLV prediction from transactional, behavioral, and demographic data.</p><div class="proj-badge">85% accuracy · ↓ 5% revenue leakage</div></div>
+      <div class="project-card"><div class="proj-num">04</div><div class="proj-title">Healthcare AI Toolkit</div><p class="proj-desc">HIPAA-compliant Python toolkit with PII redaction, differential privacy techniques, and automated quality checks for healthcare data preprocessing workflows.</p><div class="proj-badge">90% preprocessing automated · HIPAA compliant</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="scene3d">
+  <canvas id="scene-canvas"></canvas>
+  <div class="scene-overlay">
+    <div class="scene-text reveal">
+      <p class="section-label">Philosophy</p>
+      <h2 class="section-title">AI that thinks,<br><em style="font-family:'Cormorant Garamond',serif;font-style:italic;">reasons &amp; acts</em></h2>
+      <p>From embeddings to agentic orchestration — I build AI systems that go beyond prediction, toward genuine reasoning and autonomous action at scale.</p>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="sw">
+    <div class="reveal"><p class="section-label">Research</p><h2 class="section-title">Publications &amp; Academic Work</h2></div>
+    <div class="research-list reveal">
+      <div class="research-item"><div class="r-year">2025</div><div><div class="r-title">A UAV-Assisted Communication Efficient Framework for Internet of Vehicles (IoVs)</div><span class="r-type">MS Thesis</span></div></div>
+      <div class="research-item"><div class="r-year">2024</div><div><div class="r-title">Traffic Sign Detection and Knowledge Representation in Autonomous Intelligent Agents</div><span class="r-type">Research Article</span></div></div>
+      <div class="research-item"><div class="r-year">2024</div><div><div class="r-title">Peptides Toxicity Prediction using Deep Learning Classifiers</div><span class="r-type">Research Article</span></div></div>
+      <div class="research-item"><div class="r-year">2024</div><div><div class="r-title">Federated Learning in Smart Cities using IoT Sensors: A Systematic Literature Review</div><span class="r-type">SLR</span></div></div>
+      <div class="research-item"><div class="r-year">2023</div><div><div class="r-title">Traffic Prediction in Smart Cities using Machine Learning</div><span class="r-type">Research Article</span></div></div>
+      <div class="research-item"><div class="r-year">2023</div><div><div class="r-title">Communication Efficient Federated Learning for VANETs: A Systematic Literature Review</div><span class="r-type">SLR</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="sw">
+    <div class="reveal"><p class="section-label">Education &amp; Credentials</p><h2 class="section-title">Academic background</h2></div>
+    <div class="edu-certs reveal">
+      <div>
+        <div class="edu-card"><div class="edu-deg">MS in Artificial Intelligence</div><div class="edu-school">University of Management and Technology, Lahore</div><div class="edu-meta">2023 – 2025 · CGPA 3.50 · SGPA 3.80</div><div><span class="award-badge">🏆 Dean's Merit Award</span></div></div>
+        <div class="edu-card"><div class="edu-deg">Masters in Information Technology</div><div class="edu-school">University of Management and Technology, Lahore</div><div class="edu-meta">2021 – 2023 · CGPA 3.65 · SGPA 3.91</div><div><span class="award-badge">🏆 Dean's Merit Award ×2</span></div></div>
+      </div>
+      <div>
+        <p class="section-label" style="margin-bottom:20px;">Certifications</p>
+        <div class="cert-grid">
+          <div class="cert-row"><span class="cert-org-tag">Microsoft</span><span class="cert-name">Azure AI Essentials: Workloads &amp; Machine Learning on Azure</span></div>
+          <div class="cert-row"><span class="cert-org-tag">LinkedIn</span><span class="cert-name">Agentic AI for Developers: Enterprise Applications</span></div>
+          <div class="cert-row"><span class="cert-org-tag">LinkedIn</span><span class="cert-name">Advanced Prompt Engineering Techniques</span></div>
+          <div class="cert-row"><span class="cert-org-tag">Docker</span><span class="cert-name">Docker Foundations Professional Certificate</span></div>
+          <div class="cert-row"><span class="cert-org-tag">AV</span><span class="cert-name">Getting Started with Large Language Models</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <canvas id="contact-canvas"></canvas>
+  <div class="contact-inner reveal">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">Let's build something together</h2>
+    <p class="contact-sub">Open to AI engineering roles, GenAI consulting, and research collaborations.<br>Based in Lahore, Pakistan — available remotely worldwide.</p>
+    <div class="contact-cards">
+      <a href="mailto:amnaanwarofficial@gmail.com" class="contact-card">
+        <div class="c-icon">✉️</div><span>amnaanwarofficial@gmail.com</span>
+      </a>
+      <a href="https://www.linkedin.com/in/amna-anwar26/" target="_blank" class="contact-card">
+        <div class="c-icon">💼</div><span>linkedin.com/in/amna-anwar26</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer><p>© 2025 Amna Anwar · AI Engineer · Lahore, Pakistan</p></footer>
+
+<script>
+// ── HERO 3D: Neural node cluster ──
+(function(){
+  const c=document.getElementById('hero-canvas');
+  if(!c)return;
+  const r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  r.setClearColor(0,0);
+  const W=c.parentElement.clientWidth*.55, H=c.parentElement.clientHeight||700;
+  r.setSize(W,H);
+  const sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(50,W/H,.1,200);
+  cam.position.z=22;
+  const nodes=[], meshes=[];
+  for(let i=0;i<90;i++){
+    const th=Math.acos(2*Math.random()-1), ph=2*Math.PI*Math.random(), rr=4+Math.random()*5;
+    const x=rr*Math.sin(th)*Math.cos(ph), y=rr*Math.sin(th)*Math.sin(ph), z=rr*Math.cos(th);
+    nodes.push({x,y,z});
+    const t=i/90;
+    const col=t<.5?new THREE.Color(0x1a56db).lerp(new THREE.Color(0x0d9488),t*2):new THREE.Color(0x0d9488).lerp(new THREE.Color(0xb45309),(t-.5)*2);
+    const m=new THREE.Mesh(new THREE.SphereGeometry(.07+Math.random()*.06,8,8),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.9}));
+    m.position.set(x,y,z); sc.add(m); meshes.push(m);
+  }
+  const lm=new THREE.LineBasicMaterial({color:0x1a56db,transparent:true,opacity:.1});
+  for(let i=0;i<nodes.length;i++) for(let j=i+1;j<nodes.length;j++){
+    const dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y, dz=nodes[i].z-nodes[j].z;
+    if(Math.sqrt(dx*dx+dy*dy+dz*dz)<3.5) sc.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(nodes[i].x,nodes[i].y,nodes[i].z),new THREE.Vector3(nodes[j].x,nodes[j].y,nodes[j].z)]),lm));
+  }
+  [7,9,11].forEach((rr,i)=>{
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(rr,.04,8,80),new THREE.MeshBasicMaterial({color:0x1a56db,transparent:true,opacity:.06,wireframe:true}));
+    ring.rotation.x=i*.6; ring.rotation.y=i*.4; sc.add(ring);
+  });
+  const center=new THREE.Mesh(new THREE.SphereGeometry(1.2,32,32),new THREE.MeshBasicMaterial({color:0x1a56db,transparent:true,opacity:.12,wireframe:true}));
+  sc.add(center);
+  let mx=0,my=0,t=0;
+  window.addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
+  (function loop(){requestAnimationFrame(loop);t+=.005;sc.rotation.y=mx*.6+t*.15;sc.rotation.x=my*.3;center.rotation.y+=.01;r.render(sc,cam)})();
+  window.addEventListener('resize',()=>{const nW=c.parentElement.clientWidth*.55,nH=c.parentElement.clientHeight||700;cam.aspect=nW/nH;cam.updateProjectionMatrix();r.setSize(nW,nH)});
+})();
+
+// ── ABOUT 3D: Double helix ──
+(function(){
+  const c=document.getElementById('about-canvas');
+  if(!c)return;
+  const r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  r.setClearColor(0,0);
+  const W=c.parentElement.clientWidth, H=c.parentElement.clientHeight;
+  r.setSize(W,H);
+  const sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(45,W/H,.1,100);
+  cam.position.z=14;
+  const g=new THREE.Group(); sc.add(g);
+  const turns=6, ppt=20, total=turns*ppt, height=10, radius=1.8;
+  const c1=new THREE.Color(0x1a56db), c2=new THREE.Color(0x0d9488);
+  const s1=[],s2=[];
+  for(let i=0;i<=total;i++){
+    const t=i/total, angle=t*turns*Math.PI*2, y=t*height-height/2;
+    s1.push(new THREE.Vector3(Math.cos(angle)*radius,y,Math.sin(angle)*radius));
+    s2.push(new THREE.Vector3(Math.cos(angle+Math.PI)*radius,y,Math.sin(angle+Math.PI)*radius));
+  }
+  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(s1),new THREE.LineBasicMaterial({color:c1,transparent:true,opacity:.8})));
+  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(s2),new THREE.LineBasicMaterial({color:c2,transparent:true,opacity:.8})));
+  for(let i=0;i<total;i+=3){
+    const p1=s1[i],p2=s2[i];
+    g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([p1,p2]),new THREE.LineBasicMaterial({color:c1.clone().lerp(c2,i/total),transparent:true,opacity:.4})));
+    [p1,p2].forEach((p,idx)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.1,8,8),new THREE.MeshBasicMaterial({color:idx===0?c1:c2,transparent:true,opacity:.9}));m.position.copy(p);g.add(m)});
+  }
+  for(let i=0;i<50;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.06,6,6),new THREE.MeshBasicMaterial({color:Math.random()>.5?c1:c2,transparent:true,opacity:.45}));m.position.set((Math.random()-.5)*8,(Math.random()-.5)*12,(Math.random()-.5)*8);g.add(m)}
+  (function loop(){requestAnimationFrame(loop);g.rotation.y+=.008;r.render(sc,cam)})();
+})();
+
+// ── SCENE3D: Torus knot + icosahedron ──
+(function(){
+  const c=document.getElementById('scene-canvas');
+  if(!c)return;
+  const r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  r.setClearColor(0,0);
+  r.setSize(innerWidth,420);
+  const sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(55,innerWidth/420,.1,200);
+  cam.position.z=28;
+  sc.add(new THREE.PointLight(0x4f8ef7,2,60).position.set(10,10,10) && new THREE.PointLight(0x4f8ef7,2,60));
+  const pl=new THREE.PointLight(0x4f8ef7,2,60); pl.position.set(10,10,10); sc.add(pl);
+  sc.add(new THREE.AmbientLight(0xffffff,.3));
+  const tkG=new THREE.TorusKnotGeometry(3,.8,120,16);
+  const tk=new THREE.Mesh(tkG,new THREE.MeshPhongMaterial({color:0x1a56db,emissive:0x0d2a6b,transparent:true,opacity:.55,shininess:80}));
+  tk.position.set(12,0,-2); sc.add(tk);
+  const tkW=new THREE.Mesh(tkG,new THREE.MeshBasicMaterial({color:0x4f8ef7,wireframe:true,transparent:true,opacity:.12}));
+  tkW.position.copy(tk.position); sc.add(tkW);
+  const iG=new THREE.IcosahedronGeometry(3,1);
+  const ico=new THREE.Mesh(iG,new THREE.MeshPhongMaterial({color:0x0d9488,emissive:0x062c29,transparent:true,opacity:.5,shininess:60}));
+  ico.position.set(-10,2,0); sc.add(ico);
+  const iW=new THREE.Mesh(iG,new THREE.MeshBasicMaterial({color:0x34d399,wireframe:true,transparent:true,opacity:.18}));
+  iW.position.copy(ico.position); sc.add(iW);
+  const oG=new THREE.OctahedronGeometry(2.2,0);
+  const oct=new THREE.Mesh(oG,new THREE.MeshPhongMaterial({color:0xb45309,emissive:0x4a1d03,transparent:true,opacity:.5,shininess:90}));
+  oct.position.set(0,-1,2); sc.add(oct);
+  const pN=120,pP=new Float32Array(pN*3),pV=[];
+  for(let i=0;i<pN;i++){pP[i*3]=(Math.random()-.5)*60;pP[i*3+1]=(Math.random()-.5)*30;pP[i*3+2]=(Math.random()-.5)*20-5;pV.push({x:(Math.random()-.5)*.015,y:(Math.random()-.5)*.015})}
+  const pG=new THREE.BufferGeometry(); pG.setAttribute('position',new THREE.BufferAttribute(pP,3));
+  sc.add(new THREE.Points(pG,new THREE.PointsMaterial({color:0x93c5fd,size:.14,transparent:true,opacity:.6})));
+  let mx=0;
+  window.addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5)});
+  (function loop(){
+    requestAnimationFrame(loop);
+    tk.rotation.x+=.006;tk.rotation.y+=.009;tkW.rotation.copy(tk.rotation);
+    ico.rotation.x+=.005;ico.rotation.z+=.007;iW.rotation.copy(ico.rotation);
+    oct.rotation.y+=.012;oct.rotation.x+=.006;
+    for(let i=0;i<pN;i++){pP[i*3]+=pV[i].x;pP[i*3+1]+=pV[i].y;if(Math.abs(pP[i*3])>30)pV[i].x*=-1;if(Math.abs(pP[i*3+1])>15)pV[i].y*=-1}
+    pG.attributes.position.needsUpdate=true;
+    cam.position.x+=(mx*5-cam.position.x)*.03;
+    r.render(sc,cam);
+  })();
+  window.addEventListener('resize',()=>{cam.aspect=innerWidth/420;cam.updateProjectionMatrix();r.setSize(innerWidth,420)});
+})();
+
+// ── CONTACT 3D: Particle rings ──
+(function(){
+  const c=document.getElementById('contact-canvas');
+  if(!c)return;
+  const p=c.parentElement;
+  const r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  r.setClearColor(0,0);
+  r.setSize(p.offsetWidth,p.offsetHeight);
+  const sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(60,p.offsetWidth/p.offsetHeight,.1,200);
+  cam.position.z=20;
+  const cnt=200, pos=new Float32Array(cnt*3);
+  for(let i=0;i<cnt;i++){pos[i*3]=(Math.random()-.5)*60;pos[i*3+1]=(Math.random()-.5)*40;pos[i*3+2]=(Math.random()-.5)*20}
+  const geo=new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  sc.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0x93c5fd,size:.2,transparent:true,opacity:.4})));
+  [8,12,16].forEach((rr,i)=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(rr,.04,6,60),new THREE.MeshBasicMaterial({color:0x3b82f6,transparent:true,opacity:.07}));ring.rotation.x=i*.5+1;sc.add(ring)});
+  let f=0;(function loop(){requestAnimationFrame(loop);f+=.003;sc.rotation.y=f*.2;r.render(sc,cam)})();
+})();
+
+// ── SCROLL REVEAL ──
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:.1});
+document.querySelectorAll('.reveal,.tl-item').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
